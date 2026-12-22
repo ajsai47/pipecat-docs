@@ -250,7 +250,8 @@ A client or participant has connected to the transport. Every transport with a r
 A client or participant has disconnected from the transport. Daily, LiveKit, SmallWebRTC, `SingleClientWebsocketServerTransport`, and MoQ broadcast it from their input when a client leaves, alongside the transport's `on_client_disconnected` event. [`RTVIProcessor`](/api-reference/server/rtvi/rtvi-processor) clears the client's negotiated protocol version on it, so the next client starts from its own `client-ready`.
 
 <ParamField path="client_id" type="str | None" default="None">
-  The participant that left, on transports with several participants. `None` when the transport has a single client.
+  The participant that left, on transports with several participants. `None`
+  when the transport has a single client.
 </ParamField>
 
 ## Input Frames
@@ -633,11 +634,19 @@ Broadcast in both directions at pipeline start by an LLM service. Processors on 
 Inherits from `ServiceMetadataFrame`.
 
 <ParamField path="kind" type="LLMServiceKind" default="LLMServiceKind.CASCADE">
-  The kind of the broadcasting service: `CASCADE` (text LLM), `AUDIO_INPUT` (hears the user's audio itself, answers in text), or `REALTIME` (speech-to-speech).
+  The kind of the broadcasting service: `CASCADE` (text LLM), `AUDIO_INPUT`
+  (hears the user's audio itself, answers in text), or `REALTIME`
+  (speech-to-speech).
 </ParamField>
 
-<ParamField path="is_realtime_service" type="InitVar[bool]" default="False" deprecated>
-  _Deprecated since 1.20.0, removed in 2.0.0._ Use `kind=LLMServiceKind.REALTIME` instead.
+<ParamField
+  path="is_realtime_service"
+  type="InitVar[bool]"
+  default="False"
+  deprecated
+>
+  _Deprecated since 1.20.0, removed in 2.0.0._ Use
+  `kind=LLMServiceKind.REALTIME` instead.
 </ParamField>
 
 ## RTVI
