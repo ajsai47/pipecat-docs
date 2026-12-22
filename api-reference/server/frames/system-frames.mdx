@@ -628,12 +628,16 @@ Inherits from `ServiceMetadataFrame`.
 
 ### LLMServiceMetadataFrame
 
-Broadcast in both directions at pipeline start by an LLM service. Processors on either side, notably `LLMContextAggregatorPair`, read `is_realtime_service` to tell whether a realtime (speech-to-speech) service is in the pipeline and configure themselves accordingly. See [Realtime (Speech-to-Speech) Services](/api-reference/server/utilities/turn-management/external-turn-management#realtime-speech-to-speech-services).
+Broadcast in both directions at pipeline start by an LLM service. Processors on either side, notably `LLMContextAggregatorPair`, read `kind` to tell whether a realtime (speech-to-speech) service is in the pipeline and configure themselves accordingly. See [Realtime (Speech-to-Speech) Services](/api-reference/server/utilities/turn-management/external-turn-management#realtime-speech-to-speech-services).
 
 Inherits from `ServiceMetadataFrame`.
 
-<ParamField path="is_realtime_service" type="bool" default="False">
-  Whether the broadcasting service is a realtime (speech-to-speech) LLM service.
+<ParamField path="kind" type="LLMServiceKind" default="LLMServiceKind.CASCADE">
+  The kind of the broadcasting service: `CASCADE` (text LLM), `AUDIO_INPUT` (hears the user's audio itself, answers in text), or `REALTIME` (speech-to-speech).
+</ParamField>
+
+<ParamField path="is_realtime_service" type="InitVar[bool]" default="False" deprecated>
+  _Deprecated since 1.20.0, removed in 2.0.0._ Use `kind=LLMServiceKind.REALTIME` instead.
 </ParamField>
 
 ## RTVI
